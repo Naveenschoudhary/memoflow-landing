@@ -78,6 +78,7 @@ export default function WisprFlowAlternative() {
       </Section>
 
       <Section title="Does MemoFlow replace Wispr Flow?">
+        <p>Switch between Hindi and English in the same message? <Link href="/hinglish-dictation-mac" className="text-[var(--text)] underline underline-offset-4">Watch MemoFlow’s Hinglish dictation demo</Link>.</p>
         <Answer>
           For dictation on a Mac, yes — hold a hotkey, speak, release, and clean
           text is typed into whatever has focus, with filler words removed and

@@ -5,7 +5,6 @@ import TierCard from "@/components/TierCard";
 import { TIERS, TRIAL_DAYS } from "@/lib/pricing";
 import { latestRelease } from "@/lib/releaseNotes";
 import {
-  RecordingWindow,
   SummaryFrame,
   ChatFrame,
   DictationFrame,
@@ -121,10 +120,10 @@ function Hero() {
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <CTAButton>Download for macOS — free 7-day trial</CTAButton>
         <a
-          href="#features"
+          href="#dictation-demo"
           className="px-4 py-3 text-sm text-[var(--muted)] hover:text-[var(--text)]"
         >
-          See how it works ↓
+          Watch the dictation demo ↓
         </a>
       </div>
       <p className="mt-4 text-xs text-[var(--muted)]/70">
@@ -139,9 +138,37 @@ function Hero() {
         <span aria-hidden="true">→</span>
       </a>
 
-      <div className="mt-14">
-        <RecordingWindow />
-      </div>
+      <figure id="dictation-demo" className="mx-auto mt-14 max-w-5xl scroll-mt-24 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)] text-left">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4">
+          <h2 className="text-sm font-semibold text-[var(--text)] sm:text-base">
+            Watch MemoFlow dictate a Hinglish prompt into ChatGPT
+          </h2>
+          <span className="text-xs text-[var(--muted)]">35 sec · Sound on</span>
+        </div>
+        <video
+          aria-label="MemoFlow demo: dictating a React debugging prompt in Hindi and English into ChatGPT"
+          className="block h-auto w-full border-y border-[var(--line)] bg-black"
+          controls
+          playsInline
+          preload="none"
+          width={1920}
+          height={1246}
+          poster="/demo/memoflow-chatgpt-dictation-poster.webp"
+        >
+          <source src="/demo/memoflow-chatgpt-dictation.mp4" type="video/mp4" />
+          <a href="/demo/memoflow-chatgpt-dictation.mp4">Open the demo video</a>
+        </video>
+        <figcaption className="space-y-2 px-5 py-3 text-sm text-[var(--muted)]">
+          <p>Real full-screen recording. The processing wait has been shortened.</p>
+          <details>
+            <summary className="cursor-pointer text-[var(--text)]">Read the prompt MemoFlow typed</summary>
+            <blockquote className="mt-3 max-w-2xl space-y-2 leading-relaxed" lang="hi-Latn">
+              <p>Okay, I am debugging a React bug. Jab user filter change karta hai aur immediately back press karta hai, URL update ho jaata hai, but table puraana data dikhaati hai.</p>
+              <p>So pahle batao, isko reproduce kaise karoon? Then suggest the smallest fix. Also write 1 regression test. Actually, fix abhi mat likho. Pahle batao, logs kahaan daaloon to confirm this issue?</p>
+            </blockquote>
+          </details>
+        </figcaption>
+      </figure>
 
       <ul className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-[var(--muted)]">
         <li>Apple Intelligence</li>
@@ -271,8 +298,8 @@ function Features() {
           "Any shortcut you like — hold-to-talk or toggle",
         ]}
         guide={{
-          href: "/compare/dictation-without-subscription",
-          label: "Compare Mac dictation apps without a subscription",
+          href: "/hinglish-dictation-mac",
+          label: "See Hinglish dictation in action",
         }}
         visual={<DictationFrame />}
       />
