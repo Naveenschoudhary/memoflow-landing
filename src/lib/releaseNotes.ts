@@ -14,6 +14,15 @@ export type Release = {
 /** Newest first. Mirrors the GitHub releases on memoflow-models. */
 export const releases: Release[] = [
   {
+    version: '0.9.1',
+    date: '15 December 2026',
+    headline: 'Faster on-device Hinglish dictation.',
+    groups: [
+      { title: 'Faster Hinglish Apex MLX', items: ['On the same 20 dictation clips, median transcription after model load went from 0.99 seconds to 0.54 seconds. All 20 clips produced identical transcripts. This measures transcription only, not the full time to paste.'] },
+      { title: 'No new setup', items: ['Keep your existing Hinglish model download, dictation settings, and history. Transcription still runs on your Mac.'] },
+    ],
+  },
+  {
     version: '0.9.0',
     date: '14 December 2026',
     headline: 'Live Hinglish meeting transcripts and faster on-device dictation.',

@@ -40,22 +40,22 @@ function resolver(apiVersion, appcastVersion) {
 }
 
 test('a stale GitHub cache falls back to the current appcast', async () => {
-  const release = await resolver('0.8.1', '0.9.0').getLatestRelease();
-  assert.equal(release.version, '0.9.0');
-  assert.equal(release.dmgUrl, urlFor('0.9.0'));
+  const release = await resolver('0.8.1', '0.9.2').getLatestRelease();
+  assert.equal(release.version, '0.9.2');
+  assert.equal(release.dmgUrl, urlFor('0.9.2'));
 });
 
 test('two stale sources cannot downgrade the known published version', async () => {
-  assert.equal((await resolver('0.8.1', '0.8.1').getLatestRelease()).version, '0.9.0');
+  assert.equal((await resolver('0.8.1', '0.8.1').getLatestRelease()).version, '0.9.1');
 });
 
 test('network failures still return the known published download', async () => {
   const release = loadModule('src/lib/release.ts', { fetch: async () => { throw new Error('offline'); } });
-  assert.equal((await release.getLatestRelease()).dmgUrl, urlFor('0.9.0'));
+  assert.equal((await release.getLatestRelease()).dmgUrl, urlFor('0.9.1'));
 });
 
 test('future releases remain discoverable', async () => {
-  assert.equal((await resolver('0.10.0', '0.9.0').getLatestRelease()).version, '0.10.0');
+  assert.equal((await resolver('0.10.0', '0.9.1').getLatestRelease()).version, '0.10.0');
 });
 
 test('a later stale response cannot downgrade the last known good release', async () => {
@@ -64,7 +64,7 @@ test('a later stale response cannot downgrade the last known good release', asyn
     ? Response.json({ tag_name: `v${version}`, assets: [{ name: `MemoFlow-${version}.dmg`, browser_download_url: urlFor(version) }] })
     : new Response('') });
   assert.equal((await releases.getLatestRelease()).version, '0.10.0');
-  version = '0.9.0';
+  version = '0.9.1';
   assert.equal((await releases.getLatestRelease()).version, '0.10.0');
 });
 
@@ -84,13 +84,13 @@ function downloadRoute(row, releases) {
 const request = new Request('https://memoflow.app/api/download/test-token');
 const params = { params: Promise.resolve({ id: 'test-token' }) };
 
-test('an email token storing 0.8.1 downloads 0.9.0 and records the actual target', async () => {
-  const { route, queries } = downloadRoute({ download_link: urlFor('0.8.1'), expired: 0 }, resolver('0.8.1', '0.9.0'));
+test('an email token storing 0.8.1 downloads 0.9.1 and records the actual target', async () => {
+  const { route, queries } = downloadRoute({ download_link: urlFor('0.8.1'), expired: 0 }, resolver('0.8.1', '0.9.1'));
   const response = await route.GET(request, params);
   assert.equal(response.status, 302);
-  assert.equal(response.headers.get('location'), urlFor('0.9.0'));
+  assert.equal(response.headers.get('location'), urlFor('0.9.1'));
   assert.match(response.headers.get('cache-control'), /no-store/);
-  assert.equal(queries[1].params[0], urlFor('0.9.0'));
+  assert.equal(queries[1].params[0], urlFor('0.9.1'));
   assert.equal(queries[1].params[1], 'test-token');
 });
 

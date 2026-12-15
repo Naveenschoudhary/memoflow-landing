@@ -295,6 +295,7 @@ function Features() {
         bullets={[
           "“at 6 o'clock — no, at 7” types “at 7 o'clock.”",
           "Fillers stripped, punctuation and casing fixed",
+          "Hinglish Apex transcribes about 45% faster once the model is loaded",
           "Any shortcut you like — hold-to-talk or toggle",
         ]}
         guide={{
