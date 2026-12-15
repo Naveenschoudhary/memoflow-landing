@@ -172,7 +172,7 @@ function Hero() {
 
       <ul className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-[var(--muted)]">
         <li>Apple Intelligence</li>
-        <li>Whisper on the Neural Engine</li>
+        <li>On-device Apex MLX</li>
         <li>Local database, your disk</li>
         <li>No account needed</li>
       </ul>
@@ -195,7 +195,7 @@ function Privacy() {
         </p>
         <div className="mx-auto mt-10 grid max-w-3xl gap-4 text-left sm:grid-cols-3">
           {[
-            ["On-device AI", "Apple Intelligence + Whisper, accelerated by the Neural Engine."],
+            ["On-device AI", "On-device Apex MLX speech recognition, with local options for cleanup and summaries."],
             ["Works offline", "Transcribe and summarize on a plane. Models download once."],
             ["You hold the keys", "No account, no sync, no telemetry on your conversations."],
           ].map(([title, body]) => (
@@ -266,7 +266,7 @@ function Features() {
         title="Bot-free transcription for Zoom, Meet, and Teams"
         body="MemoFlow captures your microphone and Mac system audio in Zoom, Google Meet, and Microsoft Teams without sending a bot into the call."
         bullets={[
-          "Live transcript while you talk, labeled You / Others",
+          "Live Hinglish transcripts and experimental remote speaker labels",
           "Filler words removed, punctuation fixed — original always kept",
           "Summaries, action items, and smart titles on every meeting",
         ]}
@@ -320,11 +320,11 @@ function Hinglish() {
           </h2>
           <p className="mt-4 text-[var(--muted)]">
             When a teammate says <span lang="hi">“कल client के साथ meeting है”</span>,
-            MemoFlow can keep the Hindi in Devanagari and the English words in
-            Latin script. Whisper large-v3 turbo runs on your Mac.
+            Apex MLX can write both languages in Latin script on your Mac.
+            Choose another Whisper model if you prefer Hindi in Devanagari.
           </p>
           <ul className="mt-5 space-y-2 text-sm text-[var(--muted)]">
-            <li>— Hindi in <span lang="hi">देवनागरी</span>, English words kept in English</li>
+            <li>— Hindi and English together, without switching models mid-sentence</li>
             <li>— Auto language detection per meeting and per dictation</li>
             <li>— Hindi dictation into any app</li>
           </ul>
@@ -343,13 +343,13 @@ function Hinglish() {
 function HowItWorks() {
   const steps = [
     ["Install", "Download the notarized app, drag to Applications. No account."],
-    ["Grant the permissions", "Microphone, Accessibility and system audio, on one screen — so both sides of calls are captured and dictation can type."],
-    ["Record from anywhere", "Menu bar, ⌘N, or fn ⇥ in any app. Hold fn to dictate. Notes appear when you stop."],
+    ["Choose your models", "For Hindi and Hinglish, we recommend Apex MLX, the MemoFlow polisher, and speaker labels (about 2 GB total). Other speech models are available."],
+    ["Record or dictate", "Grant the permissions you need, then follow meeting transcripts live or hold fn to dictate into your current app."],
   ];
   return (
     <section className="mx-auto max-w-6xl px-6 py-20">
       <h2 className="text-center text-3xl font-semibold tracking-tight">
-        Running in two minutes
+        Ready after one-time setup
       </h2>
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
         {steps.map(([title, body], i) => (
