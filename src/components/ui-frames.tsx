@@ -52,11 +52,11 @@ export function RecordingWindow() {
             Meetings
           </div>
           <div className="mt-1 rounded-md bg-white/10 px-2 py-1.5">
-            <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+            <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[var(--action)]" />
             Client Kickoff
           </div>
           <div className="px-2 py-1.5 text-[var(--muted)]">Q3 Budget Review</div>
-          <div className="mt-auto rounded-lg bg-[var(--accent)] px-3 py-1.5 text-center text-xs font-semibold text-white">
+          <div className="mt-auto rounded-lg bg-[var(--action)] px-3 py-1.5 text-center text-xs font-semibold text-white">
             ◉ Record
           </div>
         </div>
@@ -71,7 +71,7 @@ export function RecordingWindow() {
               12:36
             </div>
             <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--accent)]" />
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--action)]" />
               Recording
             </div>
             <div className="h-16 w-full max-w-md">
@@ -84,7 +84,7 @@ export function RecordingWindow() {
               <span className="rounded-lg border border-[var(--line)] px-4 py-1.5 text-sm text-[var(--muted)]">
                 Pause
               </span>
-              <span className="rounded-lg bg-[var(--accent)] px-4 py-1.5 text-sm font-semibold text-white">
+              <span className="rounded-lg bg-[var(--action)] px-4 py-1.5 text-sm font-semibold text-white">
                 Stop
               </span>
             </div>
@@ -180,7 +180,7 @@ export function ChatFrame() {
     >
       <div className="space-y-4 px-5 py-5 text-sm">
         <div className="flex justify-end" data-reveal style={{ "--rd": "0.1s" } as React.CSSProperties}>
-          <div className="max-w-[80%] rounded-2xl bg-[var(--accent)]/20 px-4 py-2">
+          <div className="max-w-[80%] rounded-2xl bg-[var(--action)]/20 px-4 py-2">
             What did we decide about the launch date?
           </div>
         </div>
@@ -275,7 +275,7 @@ export function HinglishFrame() {
         </div>
       </div>
       <div className="border-t border-[var(--line)] bg-black/20 px-5 py-2.5 text-xs text-[var(--muted)]">
-        Whisper large-v3 turbo · on-device · auto Hindi/English
+        Sample transcript · Hindi and English
       </div>
     </div>
     </InView>

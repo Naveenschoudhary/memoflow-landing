@@ -18,7 +18,7 @@ export const releases: Release[] = [
     date: '15 December 2026',
     headline: 'Faster on-device Hinglish dictation.',
     groups: [
-      { title: 'Faster Hinglish Apex MLX', items: ['On the same 20 dictation clips, median transcription after model load went from 0.99 seconds to 0.54 seconds. All 20 clips produced identical transcripts. This measures transcription only, not the full time to paste.'] },
+      { title: 'Less waiting after you speak', items: ['MemoFlow turns Hindi and Hinglish speech into text more quickly on your Mac.'] },
       { title: 'No new setup', items: ['Keep your existing Hinglish model download, dictation settings, and history. Transcription still runs on your Mac.'] },
     ],
   },
@@ -27,11 +27,11 @@ export const releases: Release[] = [
     date: '14 December 2026',
     headline: 'Live Hinglish meeting transcripts and faster on-device dictation.',
     groups: [
-      { title: 'Hinglish Apex MLX', items: ['Transcribe Hindi, English, or both in the same sentence on your Apple Silicon Mac. Apex writes Hindi in Latin script.'] },
+      { title: 'Hindi and Hinglish transcription', items: ['Speak Hindi, English, or both in the same sentence. Hindi can appear in Latin script.'] },
       { title: 'Live meeting transcripts', items: ['Follow the transcript as people speak. MemoFlow saves the live transcript when you stop instead of reprocessing the whole meeting.'] },
-      { title: 'Experimental speaker labels', items: ['See your own mic as You and get distinct speaker labels for other voices in live Apex meetings. Check the labels when people talk over each other.'] },
-      { title: 'MemoFlow-polisher (experimental)', items: ['Try local dictation cleanup alongside Apple Intelligence and optional OpenRouter. Review names, dates, and numbers when using the experimental polisher.'] },
-      { title: 'Recommended Hinglish setup', items: ['For Hindi and Hinglish transcription, we recommend Apex MLX, remote speaker labels, and the MemoFlow polisher together. They are a one-time download of about 2 GB. You can choose another speech model or change your setup later.', 'Updating keeps existing preferences and history.'] },
+      { title: 'Experimental speaker labels', items: ['See your own mic as You and get distinct speaker labels for other voices in live meetings. Check the labels when people talk over each other.'] },
+      { title: 'Experimental dictation cleanup', items: ['Try a new way to tidy dictation on your Mac. Review names, dates, and numbers before sending.'] },
+      { title: 'Recommended Hinglish setup', items: ['For Hindi and Hinglish transcription, the recommended setup includes transcription, speaker labels, and dictation cleanup. It’s a one-time download of about 2 GB, and you can change your setup later.', 'Updating keeps existing preferences and history.'] },
     ],
   },
   {

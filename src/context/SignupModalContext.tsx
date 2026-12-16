@@ -4,7 +4,8 @@ import React, { createContext, useContext, useState } from 'react';
 interface SignupModalContextType {
     isOpen: boolean;
     os: 'mac' | 'windows' | 'linux';
-    openModal: (os: 'mac' | 'windows' | 'linux') => void;
+    openModal: (os: 'mac' | 'windows' | 'linux', trigger?: HTMLButtonElement) => void;
+    trigger: HTMLButtonElement | null;
     closeModal: () => void;
 }
 
@@ -14,7 +15,10 @@ export function SignupModalProvider({ children }: { children: React.ReactNode })
     const [isOpen, setIsOpen] = useState(false);
     const [os, setOs] = useState<'mac' | 'windows' | 'linux'>('mac');
 
-    const openModal = (selectedOs: 'mac' | 'windows' | 'linux') => {
+    const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
+
+    const openModal = (selectedOs: 'mac' | 'windows' | 'linux', button?: HTMLButtonElement) => {
+        setTrigger(button ?? null);
         setOs(selectedOs);
         setIsOpen(true);
     };
@@ -24,7 +28,7 @@ export function SignupModalProvider({ children }: { children: React.ReactNode })
     };
 
     return (
-        <SignupModalContext.Provider value={{ isOpen, os, openModal, closeModal }}>
+        <SignupModalContext.Provider value={{ isOpen, os, openModal, closeModal, trigger }}>
             {children}
         </SignupModalContext.Provider>
     );

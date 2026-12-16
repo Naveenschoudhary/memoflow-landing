@@ -66,7 +66,7 @@ export const POSTS: Post[] = [
     description:
       'Set up Hindi-English meeting transcription on your Mac. Use a short Hinglish test call to check both speakers, names and action items in MemoFlow.',
     excerpt:
-      'Choose the Apex model, capture both sides of a practice call, and check that the transcript preserves your team’s Hindi, English, names and deadlines.',
+      'Set up Hindi and Hinglish, capture both sides of a practice call, and check that the transcript preserves your team’s Hindi, English, names and deadlines.',
     datePublished: '2026-11-14',
     dateModified: '2026-11-14',
     readingMinutes: 5,
@@ -77,7 +77,7 @@ export const POSTS: Post[] = [
       width: 1536,
       height: 1024,
     },
-    ogImage: '/blog/hinglish-transcription-2026/og.jpg',
+    ogImage: '/social/hinglish-meeting-guide.jpg',
   },
   {
     slug: 'transcribe-google-meet-mac-without-bot',
@@ -97,7 +97,7 @@ export const POSTS: Post[] = [
       width: 2000,
       height: 1306,
     },
-    ogImage: '/og.png',
+    ogImage: '/social/google-meet-guide.jpg',
   },
   {
     slug: 'best-hinglish-transcription-apps-indian-teams-2026',
@@ -126,21 +126,21 @@ export const POSTS: Post[] = [
       width: 1536,
       height: 1024,
     },
-    ogImage: '/blog/hinglish-transcription-2026/og.jpg',
+    ogImage: '/social/hinglish-apps.jpg',
   },
   {
     slug: 'best-meeting-notes-app-mac-india',
     title: '7 Best Meeting Notes Apps for Mac Users in India',
     metaTitle: 'Best Meeting Notes Apps for Mac Users in India (2026)',
     description:
-      'Seven Mac meeting notes apps compared for Indian professionals: what each costs per seat, where your audio is processed, which join calls as a bot, and which handle Hinglish.',
+      'Compare seven Mac meeting notes apps for teams in India. See which handle Hinglish, when a bot joins, and where audio is processed.',
     excerpt:
-      'The tools topping global review sites were not built for Indian workflows. Seven Mac apps compared on the three things that actually decide it: where your recording is processed, what per-seat pricing costs a team over five years, and whether it can transcribe a Hinglish standup.',
+      'Compare seven meeting note apps for Indian teams. Check where audio is processed, whether a bot joins and how to test a Hindi-English standup.',
     datePublished: '2026-09-07',
     dateModified: '2026-09-07',
     readingMinutes: 12,
     keywords: [
-      'best meeting notes app for Mac users in India',
+      'meeting notes apps for Mac users in India',
       'best meeting notes app India',
       'AI notetaker for Indian teams',
       'private meeting transcription Mac',
@@ -156,7 +156,7 @@ export const POSTS: Post[] = [
       width: 1536,
       height: 480,
     },
-    ogImage: '/blog/meeting-notes-india-2026/og.jpg',
+    ogImage: '/social/meeting-apps-india.jpg',
   },
 ];
 

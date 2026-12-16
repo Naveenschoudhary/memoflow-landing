@@ -1,35 +1,20 @@
-'use client'
-import { useSignupModal } from '@/context/SignupModalContext';
-import SignupModal from './SignupModal';
+"use client";
 
-const ModalContainer = () => {
-    const { isOpen, os, closeModal } = useSignupModal();
+import { useSignupModal } from "@/context/SignupModalContext";
+import SignupModal from "./SignupModal";
 
-    const handleSubmit = async (email: string) => {
-        try {
-            const response = await fetch('/api/signup', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, os }),
-            });
+export default function ModalContainer() {
+  const { isOpen, os, closeModal, trigger } = useSignupModal();
 
-            if (!response.ok) {
-                throw new Error('Failed to sign up');
-            }
-        } catch (error) {
-            console.error('Signup error:', error);
-            throw error;
-        }
-    };
+  async function handleSubmit(email: string, signal: AbortSignal) {
+    const response = await fetch("/api/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, os }),
+      signal,
+    });
+    if (!response.ok) throw new Error("Download request failed");
+  }
 
-    return (
-        <SignupModal
-            isOpen={isOpen}
-            onClose={closeModal}
-            onSubmit={handleSubmit}
-            os={os}
-        />
-    );
-};
-
-export default ModalContainer; 
+  return <SignupModal isOpen={isOpen} onClose={closeModal} onSubmit={handleSubmit} trigger={trigger} />;
+}

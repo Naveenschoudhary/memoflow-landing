@@ -1,3 +1,4 @@
+import { socialPreview } from '@/lib/socialPreview';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageShell from '@/components/PageShell';
@@ -42,13 +43,13 @@ export const metadata: Metadata = {
     siteName: 'MemoFlow',
     publishedTime: post.datePublished,
     modifiedTime: post.dateModified,
-    images: [{ url: post.ogImage, width: 1200, height: 630, alt: post.hero.alt }],
+    images: [socialPreview('/blog/' + post.slug)],
   },
   twitter: {
     card: 'summary_large_image',
     title: post.title,
     description: post.description,
-    images: [post.ogImage],
+    images: [socialPreview('/blog/' + post.slug)],
   },
 };
 
@@ -342,7 +343,7 @@ export default function BestMeetingNotesAppIndia() {
             After every call it generates summaries, action items, and a meeting title
             automatically. It also includes an on-device “Ask your meetings” chat that
             answers questions with cited, timestamped answers drawn only from your own
-            transcripts. No account is required to use the app, there is no telemetry, and
+            transcripts. No account is required to use the app, and
             no third-party servers are involved. All recordings, transcripts, and
             summaries live in a local database on your Mac — the specifics are on the{' '}
             <Link
@@ -725,7 +726,7 @@ export default function BestMeetingNotesAppIndia() {
           email and the download link arrives straight away.
         </p>
         <div className="mt-5">
-          <CTAButton>Download MemoFlow for macOS</CTAButton>
+          <CTAButton>Email me the download link</CTAButton>
         </div>
         <p className="mt-4 text-xs text-[var(--muted)]/70">
           macOS 26 · Apple Silicon · no account in the app · free for 7 days

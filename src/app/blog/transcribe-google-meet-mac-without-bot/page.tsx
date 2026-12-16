@@ -23,6 +23,8 @@ export default function TranscribeGoogleMeet() {
         Mac with MemoFlow. MemoFlow records your microphone and the audio Meet plays
         through your Mac, so no separate participant needs to join.
       </p>
+      <p>See <Link href="/meeting-transcription-mac" className="underline underline-offset-4">live meeting transcription for Mac</Link> for live captions, speaker labels, and meeting summaries.</p>
+
 
       <TableOfContents items={toc} />
 
@@ -53,7 +55,7 @@ export default function TranscribeGoogleMeet() {
         <ol className="list-decimal space-y-3 pl-6">
           <li>
             Install MemoFlow and finish preparing the transcription model in Settings › AI.
-            For calls that mix Hindi and English, choose Apex and follow the
+            For calls that mix Hindi and English, finish the Hindi and Hinglish setup and follow the
             {' '}<Link href="/blog/transcribe-hinglish-meeting-mac" className="underline underline-offset-4">Hinglish test-call guide</Link>.
           </li>
           <li>
@@ -104,7 +106,7 @@ export default function TranscribeGoogleMeet() {
 
       <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6">
         <p className="mb-4">Check both sides of a short Google Meet call in the seven-day Mac trial.</p>
-        <CTAButton>Try MemoFlow for macOS</CTAButton>
+        <CTAButton>Email me the download link</CTAButton>
       </div>
     </GuideArticle>
   );

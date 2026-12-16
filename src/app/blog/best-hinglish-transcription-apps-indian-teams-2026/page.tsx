@@ -1,3 +1,4 @@
+import { socialPreview } from '@/lib/socialPreview';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageShell from '@/components/PageShell';
@@ -42,13 +43,13 @@ export const metadata: Metadata = {
     siteName: 'MemoFlow',
     publishedTime: post.datePublished,
     modifiedTime: post.dateModified,
-    images: [{ url: post.ogImage, width: 1200, height: 630, alt: post.hero.alt }],
+    images: [socialPreview('/blog/' + post.slug)],
   },
   twitter: {
     card: 'summary_large_image',
     title: post.title,
     description: post.description,
-    images: [post.ogImage],
+    images: [socialPreview('/blog/' + post.slug)],
   },
 };
 
@@ -218,7 +219,7 @@ export default function HinglishTranscriptionApps() {
           before judging its speech model.
         </p>
         <p>
-          MemoFlow uses the local Apex model for Hindi and Hinglish and labels
+          MemoFlow offers on-device transcription for Hindi and Hinglish and labels
           microphone and system audio as You and Others. Use the
           {' '}<Link href="/blog/transcribe-hinglish-meeting-mac" className="underline underline-offset-4">two-person Hinglish test call</Link>{' '}
           to check each track, then review the summary for a name and deadline.
@@ -238,7 +239,7 @@ export default function HinglishTranscriptionApps() {
           columns={['Tool or workflow', 'Use it for', 'What to verify']}
           highlightFirstRow
           rows={[
-            ['MemoFlow', 'Local meeting transcripts and summaries on Mac', 'Use Apex for mixed Hindi-English. Check microphone and system audio separately.'],
+            ['MemoFlow', 'Local meeting transcripts and summaries on Mac', 'Choose the Hindi and Hinglish setup. Check microphone and system audio separately.'],
             ['Muesli', 'Local Indic meeting transcription on Apple Silicon', 'Its guide describes a final transcript using Bodhan Core or Flex. Verify live and final output separately.'],
             ['Sonix or MacWhisper', 'Recorded audio with timings and manual correction', 'Check SRT or VTT export and whether your chosen speech model preserves mixed-language words.'],
             ['Shunya Labs Zero STT CodeSwitch', 'An API for mixed-language speech recognition', 'Check the raw output, how your integration handles speaker labels, and where data is sent.'],
@@ -324,7 +325,7 @@ export default function HinglishTranscriptionApps() {
           action items before your next meeting.
         </p>
         <div className="mt-5">
-          <CTAButton>Download MemoFlow for macOS</CTAButton>
+          <CTAButton>Email me the download link</CTAButton>
         </div>
         <p className="mt-4 text-xs text-[var(--muted)]/70">
           macOS 26 · Apple Silicon · no account, free for 7 days

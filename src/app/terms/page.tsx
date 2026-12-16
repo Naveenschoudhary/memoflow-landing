@@ -3,8 +3,8 @@ import PageShell, { Section, Panel, Bullets } from '@/components/PageShell';
 
 export const metadata = pageMetadata(
   '/terms',
-  'Terms — MemoFlow',
-  'The terms you agree to by using MemoFlow.',
+  "MemoFlow Terms of Use and Software Licence",
+  "Read the terms for using MemoFlow, including the trial, one-time licence, refunds, recording responsibility and your content.",
 );
 
 export default function Terms() {
@@ -43,7 +43,7 @@ export default function Terms() {
           A licence is a one-time purchase, not a subscription. It covers the number of
           people and devices named on the tier you bought — one person on one Mac and one
           iPhone for Personal, three people for Team, up to twenty for Organisation — and
-          it does not expire. Do not share a key beyond its tier; we may deactivate keys
+          it does not expire. The app available today is for Mac; there is no MemoFlow iPhone download from this site. Do not share a key beyond its tier; we may deactivate keys
           that are.
         </p>
         <p>

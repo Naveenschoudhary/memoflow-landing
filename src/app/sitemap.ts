@@ -4,7 +4,9 @@ import { BASE, POSTS, postUrl } from '@/lib/posts';
 const paths = [
   '/',
   '/pricing',
+  '/dictation-mac',
   '/hinglish-dictation-mac',
+  '/meeting-transcription-mac',
   '/compare',
   '/compare/wispr-flow-alternative',
   '/compare/superwhisper-alternative',

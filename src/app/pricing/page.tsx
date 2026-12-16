@@ -6,16 +6,14 @@ import TierCard from '@/components/TierCard';
 import {
   TIERS,
   TRIAL_DAYS,
-  PAID_COMPETITORS,
-  PRICES_CHECKED,
   checkoutPath,
   memoflowFiveYear,
 } from '@/lib/pricing';
 
 export const metadata = pageMetadata(
   '/pricing',
-  'Pricing — MemoFlow',
-  'Free for 7 days, then one payment for life. $20 for one person, $40 for three, $300 for a team of up to twenty. Never a subscription.',
+  "MemoFlow Pricing: 7-Day Trial, Then $20 for Life",
+  "Try MemoFlow for Mac free for 7 days, then pay $20 once for a lifetime Personal licence. No subscription. Compare plans and refunds.",
 );
 
 /**
@@ -42,8 +40,8 @@ function arrivalFrom(params: Record<string, string | string[] | undefined>): Arr
 const HERO: Record<Arrival, { eyebrow: string; title: string; lead: string }> = {
   web: {
     eyebrow: 'Pricing',
-    title: `Free for ${TRIAL_DAYS} days. Then one payment, for life.`,
-    lead: `Install MemoFlow and use everything — meetings, transcripts, summaries, Ask and dictation — free for ${TRIAL_DAYS} days, no card and no account. If you want to keep going, buy a licence once. There is no subscription, and there never will be.`,
+    title: `Free for ${TRIAL_DAYS} days. Personal is $${TIERS[0].priceUsd} for life.`,
+    lead: `Install MemoFlow and use everything — meetings, transcripts, summaries, Ask and dictation — free for ${TRIAL_DAYS} days, no card and no account. Keep using MemoFlow with a lifetime Personal licence for $${TIERS[0].priceUsd}, paid once. No subscription.`,
   },
   expired: {
     eyebrow: 'Your trial has ended',
@@ -71,7 +69,7 @@ const TRUST: { title: string; body: string }[] = [
   { title: 'Pay once. Yours for life.', body: 'No renewal, no plan to cancel, nothing that lapses.' },
   { title: '14-day full refund', body: 'Email us and the money comes back. No forms.' },
   { title: 'Card, Apple Pay, Google Pay', body: 'Secure checkout by Dodo Payments, taxes handled.' },
-  { title: 'Nothing leaves your Mac', body: 'Recordings, transcripts and notes stay on your disk.' },
+  { title: 'Recordings stay on your Mac by default', body: 'Audio stays on your Mac. An online AI provider can receive transcript text only if you enable it.' },
 ];
 
 const STEPS: { n: string; title: string; body: string }[] = [
@@ -101,9 +99,10 @@ export default async function Pricing({
       updated={fromApp ? undefined : '8 September 2026'}
     >
       <Panel>{hero.lead}</Panel>
+      {!fromApp && <div><CTAButton>Email me the download link</CTAButton></div>}
 
       {checkoutBounced && (
-        <div className="rounded-2xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 p-4 text-sm">
+        <div className="rounded-2xl border border-[var(--accent)]/40 bg-[var(--action)]/10 p-4 text-sm">
           Checkout isn&apos;t available right now. Try again in a few minutes, or email{' '}
           <a href="mailto:hello@naveenschoudhary.com" className="text-[var(--accent)] hover:underline">
             hello@naveenschoudhary.com
@@ -141,46 +140,14 @@ export default async function Pricing({
           ))}
         </div>
         <p className="text-sm">
-          Personal covers one Mac and one iPhone. Team is one key for three people; Organisation is
+          The app is currently available for Mac. Personal is for one person; Team is one key for three people; Organisation is
           one key for up to twenty. Moving to a new Mac? Deactivate the old one in Settings and
           activate the new one — same key.
         </p>
       </Section>
 
-      <Section title="What the alternatives cost over five years">
-        <div className="overflow-x-auto rounded-2xl border border-[var(--line)]">
-          <table className="w-full text-sm">
-            <thead className="bg-[var(--panel)] text-left text-[var(--muted)]">
-              <tr>
-                <th className="px-4 py-3 font-medium">App</th>
-                <th className="px-4 py-3 font-medium">Model</th>
-                <th className="px-4 py-3 font-medium">Five years</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-t border-[var(--line)] bg-[var(--accent)]/[0.07]">
-                <th scope="row" className="px-4 py-3 text-left font-semibold text-[var(--text)]">
-                  MemoFlow
-                </th>
-                <td className="px-4 py-3 text-[var(--muted)]">One-time, ${personal.priceUsd}</td>
-                <td className="px-4 py-3 font-semibold text-[var(--text)]">{memoflowFiveYear()}</td>
-              </tr>
-              {PAID_COMPETITORS.map((c) => (
-                <tr key={c.name} className="border-t border-[var(--line)]">
-                  <th scope="row" className="px-4 py-3 text-left font-medium text-[var(--text)]">
-                    {c.name}
-                  </th>
-                  <td className="px-4 py-3 text-[var(--muted)]">{c.model}</td>
-                  <td className="px-4 py-3 text-[var(--muted)]">{c.fiveYear}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="text-xs text-[var(--muted)]/80">
-          Competitor prices checked {PRICES_CHECKED}. Dictation tools only; meeting notetakers are
-          compared on the blog.
-        </p>
+      <Section title="Compare dictation plans before you buy">
+        <p>MemoFlow is a 7-day trial followed by one payment. If you are comparing it with free or subscription options, <a href="/compare" className="underline underline-offset-4">compare the Mac dictation apps</a> by how you will use them, not just the sticker price.</p>
       </Section>
 
       <Section title={`What happens after the ${TRIAL_DAYS} days?`}>
@@ -239,7 +206,7 @@ export default async function Pricing({
           <div className="mt-5">
             <a
               href={personalHref}
-              className="inline-block rounded-xl bg-[var(--accent)] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[var(--accent)]/25 transition hover:brightness-110"
+              className="inline-block rounded-xl bg-[var(--action)] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[var(--accent)]/25 transition hover:bg-[var(--action-hover)]"
             >
               Buy Personal · ${personal.priceUsd}
             </a>
@@ -254,7 +221,7 @@ export default async function Pricing({
             Try everything free for {TRIAL_DAYS} days. Decide after.
           </p>
           <div className="mt-5">
-            <CTAButton>Download MemoFlow for macOS</CTAButton>
+            <CTAButton>Email me the download link</CTAButton>
           </div>
           <p className="mt-4 text-xs text-[var(--muted)]/70">
             macOS 26 · Apple Silicon · nothing is ever uploaded

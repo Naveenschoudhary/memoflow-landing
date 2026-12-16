@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:04.200
+Okay, I am debugging a React bug.
+
+00:00:04.600 --> 00:00:08.150
+Jab user filter change karta hai
+aur immediately Back press karta hai,
+
+00:00:08.800 --> 00:00:13.000
+URL update ho jaata hai,
+but table puraana data dikhaati hai.
+
+00:00:13.750 --> 00:00:16.450
+So pahle batao, isko reproduce kaise karoon?
+
+00:00:16.800 --> 00:00:18.700
+Then suggest the smallest fix.
+
+00:00:19.050 --> 00:00:21.950
+Also write one regression test.
+
+00:00:22.050 --> 00:00:24.100
+Actually, fix abhi mat likho.
+
+00:00:26.050 --> 00:00:29.700
+Pahle batao, logs kahaan daaloon
+to confirm this issue?

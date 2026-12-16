@@ -1,10 +1,11 @@
+import CopyTextButton from '@/components/CopyTextButton';
 import { pageMetadata } from '@/lib/pageMetadata';
 import PageShell, { Section, Panel } from '@/components/PageShell';
 
 export const metadata = pageMetadata(
   '/support',
-  'Support — MemoFlow',
-  'Get help with MemoFlow: licence keys, permissions, transcription, dictation, updates and refunds. A person answers within one business day.',
+  "MemoFlow Support: Dictation, Audio and Licence Help",
+  "Fix dictation that will not paste, missing meeting audio, or activation problems. Find setup steps and how to contact MemoFlow support.",
 );
 
 const SUPPORT = 'hello@naveenschoudhary.com';
@@ -41,7 +42,7 @@ const GROUPS: Group[] = [
       },
       {
         q: 'It says the key is used on its maximum number of devices.',
-        a: 'Personal covers one Mac and one iPhone, Team six devices, Organisation forty. Free a slot with Settings › License › Deactivate on the Mac you no longer use, or from the portal linked in your Dodo receipt. If a Mac was wiped before you could deactivate it, email us and we will clear it.',
+        a: 'MemoFlow is currently available for Mac. You can check your licence and registered devices from your receipt. Free a slot with Settings › License › Deactivate on the Mac you no longer use, or from the portal linked in your Dodo receipt. If a Mac was wiped before you could deactivate it, email us and we will clear it.',
       },
       {
         q: 'How do I move MemoFlow to a new Mac?',
@@ -132,8 +133,8 @@ const GROUPS: Group[] = [
         q: 'Does anything I record leave my Mac?',
         a: (
           <>
-            No. Transcription, summaries and search run locally. The only connections are for updates, one-time model
-            downloads, the licence check, and, if you add your own key, a cloud model you chose. The full list is on{' '}
+            In on-device mode, your audio and transcripts stay on your Mac. If you choose a cloud model, the text it
+            needs is sent to that provider. You can read more on{' '}
             <a href="/is-memoflow-legit" className="text-[var(--accent)] hover:underline">Is MemoFlow legit?</a> and the{' '}
             <a href="/privacy" className="text-[var(--accent)] hover:underline">privacy page</a>.
           </>
@@ -145,7 +146,7 @@ const GROUPS: Group[] = [
 
 export default function Support() {
   return (
-    <PageShell eyebrow="Support" title="Ask a person">
+    <PageShell eyebrow="Support" title="MemoFlow support">
       <Panel>
         <p>
           Email{' '}
@@ -155,10 +156,11 @@ export default function Support() {
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a
             href={MAILTO}
-            className="inline-block shrink-0 whitespace-nowrap rounded-xl bg-[var(--accent)] px-6 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-[var(--accent)]/25 transition hover:brightness-110"
+            className="inline-block shrink-0 whitespace-nowrap rounded-xl bg-[var(--action)] px-6 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-[var(--accent)]/25 transition hover:bg-[var(--action-hover)]"
           >
             Email support
           </a>
+          <CopyTextButton text={SUPPORT} label="Copy support email" />
           <p className="text-sm text-[var(--muted)]">
             Opens a message that asks for your macOS version and the Diagnostics report (Settings › Diagnostics), which
             is what turns a two-day exchange into a one-reply fix.

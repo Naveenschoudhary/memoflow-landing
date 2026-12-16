@@ -1,7 +1,7 @@
 'use client'
 import { motion } from 'framer-motion';
-import { WarningCircle, ArrowRight } from '@phosphor-icons/react';
-import Link from 'next/link';
+import { WarningCircle } from '@phosphor-icons/react';
+import CTAButton from '@/components/CTAButton';
 
 export default function ExpiredPage() {
   return (
@@ -28,15 +28,7 @@ export default function ExpiredPage() {
                 This download link has expired for security reasons. Please request a new download link to continue.
               </p>
 
-              <Link 
-                href="/"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-500 to-amber-500 
-                  text-white font-semibold rounded-xl hover:from-yellow-600 hover:to-amber-600 
-                  transition-all duration-300"
-              >
-                Request New Link
-                <ArrowRight size={20} weight="bold" />
-              </Link>
+              <CTAButton>Email me a new download link</CTAButton>
 
               <p className="text-sm text-gray-500 mt-6">
                 Download links expire after 10 minutes for security purposes.

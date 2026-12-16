@@ -1,3 +1,4 @@
+import CopyTextButton from '@/components/CopyTextButton';
 import { pageMetadata } from '@/lib/pageMetadata';
 import PageShell, { Section, Panel } from '@/components/PageShell';
 import { faqJsonLd, JsonLd, type Faq } from '@/lib/jsonld';
@@ -6,8 +7,8 @@ import { latestRelease } from '@/lib/releaseNotes';
 
 export const metadata = pageMetadata(
   '/is-memoflow-legit',
-  'Is MemoFlow legit? How to check for yourself — MemoFlow',
-  'Verify who makes MemoFlow, how Apple signs and notarizes the Mac app, where recordings are stored, and how one-time payments and refunds work.',
+  "Is MemoFlow Legit? Verify the Mac App",
+  "Verify the MemoFlow Mac download, check its Apple signature, and see where your recordings are stored. Learn what the trial and licence cover.",
 );
 
 const SUPPORT = 'hello@naveenschoudhary.com';
@@ -59,13 +60,13 @@ const CHECKS: { claim: string; how: React.ReactNode }[] = [
     ),
   },
   {
-    claim: 'Nothing you record leaves your Mac.',
+    claim: 'Your audio stays on your Mac.',
     how: (
       <>
         <p>
           Watch the app&apos;s network activity with Little Snitch, LuLu, or Apple&apos;s own{' '}
           <code className="inline">nettop</code>. You will see connections only to the hosts listed below, and none of them
-          carry audio or text — the largest transfers are model files coming <em>in</em>, once.
+          carry audio. If you turn on an online AI provider, transcript text can be sent to that provider.
         </p>
         <p>
           Your data sits in{' '}
@@ -221,8 +222,11 @@ export default function IsMemoFlowLegit() {
 
 function Code({ children }: { children: string }) {
   return (
-    <pre className="max-w-full overflow-x-auto rounded-xl bg-[var(--panel-2)] px-4 py-3 font-mono text-[13px] leading-relaxed text-[var(--text)]">
-      {children}
-    </pre>
+    <div className="space-y-2">
+      <pre tabIndex={0} aria-label="Command to verify MemoFlow" className="max-w-full overflow-x-auto rounded-xl bg-[var(--panel-2)] px-4 py-3 font-mono text-[13px] leading-relaxed text-[var(--text)]">
+        {children}
+      </pre>
+      <CopyTextButton text={children} label="Copy command" />
+    </div>
   );
 }

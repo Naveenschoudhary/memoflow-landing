@@ -1,3 +1,4 @@
+import ScrollableTable from '@/components/ScrollableTable';
 import { type Competitor, memoflowFiveYear, paidPriceLabel, PRICES_CHECKED } from '@/lib/pricing';
 
 /**
@@ -20,7 +21,7 @@ export default function CompareTable({
 }) {
   return (
     <figure className="not-prose">
-      <div className="overflow-x-auto rounded-2xl border border-[var(--line)]">
+      <ScrollableTable label="Dictation app pricing comparison">
         <table className="w-full min-w-[560px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-[var(--line)] bg-[var(--panel)]">
@@ -60,7 +61,7 @@ export default function CompareTable({
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollableTable>
       <figcaption className="mt-3 text-xs text-[var(--muted)]/80">
         {caption ? `${caption} ` : ''}Prices verified {PRICES_CHECKED} and shown in USD;
         vendors change them without notice, so check before you buy.

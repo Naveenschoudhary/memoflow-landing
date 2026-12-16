@@ -1,3 +1,5 @@
+import SiteHeader from "@/components/SiteHeader";
+import "./home-polish.css";
 import type { Metadata } from "next";
 import "./globals.css";
 import { SignupModalProvider } from "@/context/SignupModalContext";
@@ -78,7 +80,7 @@ const jsonLd = {
       applicationSubCategory: "Transcription and dictation",
       publisher: { "@id": "https://memoflow.app/#organization" },
       description:
-        "Private, on-device AI meeting recorder for Mac: transcription, summaries, action items, ask-your-meetings chat, and system-wide dictation in English, Hindi and Hinglish. Local by default, with no account required.",
+        "Dictation for Mac in English, Hindi, and Hinglish. Speak to write messages, emails, and notes. MemoFlow also records meetings without a bot and helps you find what was said.",
       featureList: [
         "Records microphone and system audio as separate tracks, capturing both sides of a call",
         "Live on-device transcription with speaker labels",
@@ -93,7 +95,7 @@ const jsonLd = {
         price: "20",
         priceCurrency: "USD",
         description:
-          "Free for 7 days, then a one-time licence: $20 for one person, $40 for three, $300 for up to twenty. Never a subscription.",
+          "Try MemoFlow free for 7 days, then pay $20 once for a lifetime Personal licence. Team is $40 for three; Organisation is $300 for up to twenty. No subscription.",
       },
     },
   ],
@@ -112,7 +114,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <SignupModalProvider>
-          {children}
+          <SiteHeader />
+          <div id="memo-content" tabIndex={-1}>{children}</div>
           <ModalContainer />
         </SignupModalProvider>
       </body>

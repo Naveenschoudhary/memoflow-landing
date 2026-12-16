@@ -3,8 +3,8 @@ import PageShell, { Section, Panel, Bullets } from '@/components/PageShell';
 
 export const metadata = pageMetadata(
   '/refunds',
-  'Mac App Refund Policy | MemoFlow',
-  'Request a refund for the MemoFlow Mac meeting notes app within 14 days of buying your software licence.',
+  "MemoFlow Refund Policy: How to Request a Refund",
+  "See how to request a refund for a MemoFlow licence within 14 days of purchase, what details to include and what happens next.",
 );
 
 export default function Refunds() {

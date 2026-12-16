@@ -37,7 +37,7 @@ export const TIERS: Tier[] = [
     name: 'Personal',
     priceUsd: 20,
     seats: 'One person',
-    devices: '1 Mac + 1 iPhone',
+    devices: 'Mac app',
     includes: [
       'Meeting recording, both sides as separate tracks',
       'Live transcripts with speaker labels',

@@ -1,18 +1,6 @@
 import Link from 'next/link';
 
-/// The app's mark: a waveform mirrored around the centerline, matching the
-/// home page.
-const WaveMark = () => (
-  <span className="flex h-5 items-center gap-[2px]" aria-hidden="true">
-    {[8, 14, 20, 14, 8].map((h, i) => (
-      <span
-        key={i}
-        className="w-[3px] rounded-full bg-[var(--accent)]"
-        style={{ height: h }}
-      />
-    ))}
-  </span>
-);
+import SiteFooter from "./SiteFooter";
 
 /**
  * Chrome for the sub-pages (terms, privacy, release notes).
@@ -30,8 +18,8 @@ export default function PageShell({
   updated,
   meta,
   hero,
-  backHref = '/',
-  backLabel = '\u2190 Back to home',
+  backHref,
+  backLabel,
   children,
 }: {
   eyebrow?: string;
@@ -47,22 +35,10 @@ export default function PageShell({
 }) {
   return (
     <div className="min-h-screen bg-[var(--page)] text-[var(--text)]">
-      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--page)]/80 backdrop-blur">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2 font-semibold">
-            <WaveMark />
-            MemoFlow
-          </Link>
-          <Link
-            href={backHref}
-            className="text-sm text-[var(--muted)] transition-colors hover:text-[var(--text)]"
-          >
-            {backLabel}
-          </Link>
-        </nav>
-      </header>
-
       <main className="mx-auto max-w-3xl px-6 pb-24 pt-14">
+        {backHref && backLabel && (
+          <Link href={backHref} className="mb-5 inline-block text-sm text-[var(--muted)] hover:text-[var(--text)]">{backLabel}</Link>
+        )}
         {eyebrow && (
           <p className="mb-3 text-sm font-medium text-[var(--accent)]">{eyebrow}</p>
         )}
@@ -75,25 +51,7 @@ export default function PageShell({
         <div className="mt-12 space-y-10">{children}</div>
       </main>
 
-      <footer className="border-t border-[var(--line)]">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-10 text-sm text-[var(--muted)] sm:flex-row">
-          <div className="flex items-center gap-2">
-            <WaveMark />
-            <span>MemoFlow — private AI meeting notes for Mac</span>
-          </div>
-          <div className="flex flex-wrap justify-center gap-6">
-            <Link href="/pricing" className="hover:text-[var(--text)]">Pricing</Link>
-            <Link href="/compare" className="hover:text-[var(--text)]">Compare</Link>
-            <Link href="/blog" className="hover:text-[var(--text)]">Blog</Link>
-            <Link href="/privacy" className="hover:text-[var(--text)]">Privacy</Link>
-            <Link href="/terms" className="hover:text-[var(--text)]">Terms</Link>
-            <Link href="/refunds" className="hover:text-[var(--text)]">Refunds</Link>
-            <Link href="/support" className="hover:text-[var(--text)]">Support</Link>
-            <Link href="/is-memoflow-legit" className="hover:text-[var(--text)]">Is MemoFlow legit?</Link>
-            <Link href="/release-notes" className="hover:text-[var(--text)]">Release notes</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

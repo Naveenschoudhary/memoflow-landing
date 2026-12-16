@@ -1,3 +1,4 @@
+import { socialPreview } from '@/lib/socialPreview';
 import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
 import { Byline } from '@/components/article';
@@ -18,13 +19,13 @@ export function guideMetadata(post: Post): Metadata {
       description: post.description,
       publishedTime: post.datePublished,
       modifiedTime: post.dateModified,
-      images: [{ url: post.ogImage, width: 1200, height: 630 }],
+      images: [socialPreview('/blog/' + post.slug)],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.description,
-      images: [post.ogImage],
+      images: [socialPreview('/blog/' + post.slug)],
     },
   };
 }

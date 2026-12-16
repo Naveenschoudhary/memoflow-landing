@@ -12,7 +12,7 @@ export default function TierCard({ tier, source }: { tier: Tier; source: 'web' |
       }
     >
       {tier.featured && (
-        <span className="absolute -top-3 left-6 rounded-full bg-[var(--accent)] px-3 py-1 text-xs font-semibold text-white">
+        <span className="absolute -top-3 left-6 rounded-full bg-[var(--action)] px-3 py-1 text-xs font-semibold text-white">
           Most popular
         </span>
       )}
@@ -37,7 +37,7 @@ export default function TierCard({ tier, source }: { tier: Tier; source: 'web' |
           href={href}
           className={
             tier.featured
-              ? 'block whitespace-nowrap rounded-xl bg-[var(--accent)] px-5 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-[var(--accent)]/25 transition hover:brightness-110'
+              ? 'block whitespace-nowrap rounded-xl bg-[var(--action)] px-5 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-[var(--accent)]/25 transition hover:bg-[var(--action-hover)]'
               : 'block whitespace-nowrap rounded-xl border border-[var(--line)] px-5 py-3 text-center text-sm font-medium text-[var(--text)] transition hover:bg-white/5'
           }
         >

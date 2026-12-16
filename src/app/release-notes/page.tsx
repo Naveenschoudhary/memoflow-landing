@@ -4,13 +4,13 @@ import { releases } from '@/lib/releaseNotes';
 
 export const metadata = pageMetadata(
   '/release-notes',
-  'Release notes — MemoFlow',
-  'See what changed in MemoFlow for Mac, from on-device meeting transcription and dictation to calendar reminders, privacy controls, and bug fixes.',
+  "MemoFlow for Mac Release Notes",
+  "See what changed in MemoFlow for Mac: voice typing, live meeting transcription, and fixes. Find the current release and earlier versions.",
 );
 
 export default function ReleaseNotes() {
   return (
-    <PageShell eyebrow="Release notes" title="What changed">
+    <PageShell eyebrow="Release notes" title="What’s new in MemoFlow for Mac">
       {releases.map((release, index) => (
         <section key={release.version}>
           <div className="flex flex-wrap items-baseline gap-3">

@@ -1,3 +1,4 @@
+import ScrollableTable from '@/components/ScrollableTable';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -210,7 +211,7 @@ export function DataTable({
 }) {
   return (
     <figure className="not-prose">
-      <div className="overflow-x-auto rounded-2xl border border-[var(--line)]">
+      <ScrollableTable label="Article comparison">
         <table
           className="w-full border-collapse text-left text-sm"
           style={{ minWidth: `${minWidth}px` }}
@@ -255,7 +256,7 @@ export function DataTable({
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollableTable>
       {caption && (
         <figcaption className="mt-3 text-xs leading-relaxed text-[var(--muted)]/80">
           {caption}

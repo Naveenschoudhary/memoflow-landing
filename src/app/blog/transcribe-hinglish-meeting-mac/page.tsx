@@ -18,11 +18,13 @@ export default function TranscribeHinglishMeeting() {
   return (
     <GuideArticle post={post} topics={['Hinglish transcription', 'macOS', 'Meeting notes']}>
       <p className="text-lg leading-relaxed text-[var(--muted)]">
-        To transcribe a Hinglish meeting on Mac, select MemoFlow’s Apex transcription model,
+        To transcribe a Hinglish meeting on Mac, finish MemoFlow’s Hindi and Hinglish setup,
         grant microphone and system-audio permissions, and start recording before the call.
         Try it first with a colleague who switches between Hindi and English in the same sentence.
         Check both sides of the conversation and review names, dates and decisions before sharing the notes.
       </p>
+      <p>See <Link href="/meeting-transcription-mac" className="underline underline-offset-4">MemoFlow’s live meeting transcription features</Link> for live captions, speaker labels, and meeting summaries.</p>
+
 
       <TableOfContents items={toc} />
 
@@ -30,7 +32,7 @@ export default function TranscribeHinglishMeeting() {
         <ol className="list-decimal space-y-3 pl-6">
           <li>
             Install MemoFlow on an Apple Silicon Mac running macOS 26 or later. Open
-            <strong> Settings › AI</strong>, select Apex for meeting transcription, and finish
+            <strong> Settings › AI</strong>, select Hindi and Hinglish for meeting transcription, and finish
             downloading the model. Allow time for the first optimisation before your call.
           </li>
           <li>
@@ -107,14 +109,14 @@ export default function TranscribeHinglishMeeting() {
         <ul className="list-disc space-y-3 pl-6">
           <li><strong>Only your voice appears.</strong> Check Screen &amp; System Audio Recording, relaunch MemoFlow if prompted, and record a fresh clip with the other person speaking.</li>
           <li><strong>Only the other voice appears.</strong> Check the microphone permission, the selected input and its level. Test with the mic you plan to use on the call.</li>
-          <li><strong>Hindi words are skipped.</strong> Confirm Apex is selected for meeting transcription and has finished preparing. Try a clean sample without overlapping speakers before testing a noisy call.</li>
+          <li><strong>Hindi words are skipped.</strong> Confirm Hindi and Hinglish are selected for meeting transcription and has finished preparing. Try a clean sample without overlapping speakers before testing a noisy call.</li>
           <li><strong>The transcript is right but the action item is wrong.</strong> Check the original audio around the correction and fix the notes before circulating them.</li>
         </ul>
       </ArticleSection>
 
       <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6">
         <p className="mb-4">Try the script on a short practice call with the seven-day Mac trial.</p>
-        <CTAButton>Try MemoFlow for macOS</CTAButton>
+        <CTAButton>Email me the download link</CTAButton>
       </div>
     </GuideArticle>
   );

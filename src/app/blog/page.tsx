@@ -7,15 +7,15 @@ import { BASE, formatDate, postPath, postsByDate, postUrl } from '@/lib/posts';
 
 export const metadata = pageMetadata(
   '/blog',
-  'Mac Meeting Notes and Transcription Guides | MemoFlow',
-  'Writing on private, on-device transcription: Hinglish and Hindi speech recognition, meeting notes that stay on your Mac, and how the tools actually compare.',
+  "Mac Dictation and Transcription Guides | MemoFlow",
+  "Practical Mac guides for dictating in Hindi and English, transcribing Google Meet without a bot, and testing live meeting notes.",
 );
 
 export default function BlogIndex() {
   const posts = postsByDate();
 
   return (
-    <PageShell eyebrow="Blog" title="Mac meeting notes and transcription guides">
+    <PageShell eyebrow="Blog" title="Mac dictation and transcription guides">
       <JsonLd
         data={blogJsonLd(
           posts.map((p) => ({

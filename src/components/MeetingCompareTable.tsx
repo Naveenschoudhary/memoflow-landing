@@ -1,3 +1,4 @@
+import ScrollableTable from '@/components/ScrollableTable';
 import {
   MEETING_COMPETITORS,
   MEETING_PRICES_CHECKED,
@@ -20,7 +21,7 @@ import {
 export default function MeetingCompareTable({ seats = 10 }: { seats?: number }) {
   return (
     <figure className="not-prose">
-      <div className="overflow-x-auto rounded-2xl border border-[var(--line)]">
+      <ScrollableTable label="Meeting app comparison">
         <table className="w-full min-w-[720px] border-collapse text-left text-sm">
           <caption className="sr-only">
             Meeting notes apps for Mac compared on price, processing location and
@@ -82,7 +83,7 @@ export default function MeetingCompareTable({ seats = 10 }: { seats?: number }) 
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollableTable>
       <figcaption className="mt-3 space-y-1 text-xs leading-relaxed text-[var(--muted)]/80">
         <p>
           Annual billing, which is every vendor&apos;s cheaper number, so the comparison

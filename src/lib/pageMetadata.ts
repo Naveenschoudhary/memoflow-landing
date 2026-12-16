@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import { socialPreview } from './socialPreview';
 
 export function pageMetadata(path: string, title: string, description: string): Metadata {
+  const image = socialPreview(path);
   return {
     title,
     description,
@@ -11,18 +13,13 @@ export function pageMetadata(path: string, title: string, description: string): 
       url: path,
       title,
       description,
-      images: [{
-        url: '/og.png',
-        width: 1200,
-        height: 630,
-        alt: 'MemoFlow — private AI meeting notes for Mac',
-      }],
+      images: [image],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: ['/og.png'],
+      images: [image],
     },
   };
 }

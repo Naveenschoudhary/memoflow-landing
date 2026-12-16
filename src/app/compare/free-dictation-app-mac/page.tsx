@@ -7,8 +7,8 @@ import { PRICING, TRIAL_DAYS } from '@/lib/pricing';
 
 export const metadata = pageMetadata(
   '/compare/free-dictation-app-mac',
-  'Best Free Dictation Apps for Mac: OpenWhispr vs Handy',
-  'Compare OpenWhispr, Handy and FluidVoice for free offline Mac dictation. Use the same English and Hinglish samples to find the right app for you.',
+  "Free Offline Dictation for Mac: Handy vs OpenWhispr",
+  "Compare Handy, OpenWhispr and FluidVoice for free offline Mac dictation. Test the same phrases. MemoFlow is a separate 7-day trial, then paid.",
 );
 
 const faqs = [
@@ -28,7 +28,7 @@ const faqs = [
 
 export default function FreeDictationAppMac() {
   return (
-    <PageShell eyebrow="Comparison" title="Best free dictation apps for Mac" updated="14 November 2026">
+    <PageShell eyebrow="Comparison" title="Free offline dictation apps for Mac" updated="14 November 2026">
       <Panel>
         Start with Handy if you want a free offline shortcut that types into the active
         app. Try OpenWhispr if you want to choose between local and cloud processing,
@@ -43,7 +43,7 @@ export default function FreeDictationAppMac() {
             ['Handy', 'Free and open source', 'Download a local speech model and set a shortcut', 'A small, cross-platform dictation app'],
             ['OpenWhispr', 'Unlimited local dictation. Cloud and meeting features have plan limits.', 'Select and download a local model. Check whether cleanup uses the cloud.', 'Local dictation with optional cloud features'],
             ['FluidVoice', 'Free core dictation', 'Select a local speech model. Check enhancement settings separately.', 'Mac model choice and optional local cleanup'],
-            ['MemoFlow', `${TRIAL_DAYS}-day trial, then a one-time licence from $${PRICING.priceUsd}`, 'Prepare the Apex model for Hindi or Hinglish', 'Dictation and local meeting notes in one Mac app'],
+            ['MemoFlow', `${TRIAL_DAYS}-day trial, then $${PRICING.priceUsd} once for a lifetime Personal licence`, 'Finish the one-time Hindi and Hinglish setup', 'Dictation and local meeting notes in one Mac app'],
           ]}
           caption="Feature and price information comes from the vendors’ documentation. The table does not report measured accuracy or speed."
         />
@@ -107,7 +107,7 @@ export default function FreeDictationAppMac() {
 
       <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6">
         <p className="mb-4">Try MemoFlow’s Mac dictation and meeting notes free for {TRIAL_DAYS} days.</p>
-        <CTAButton>Try MemoFlow for macOS</CTAButton>
+        <CTAButton>Email me the download link</CTAButton>
       </div>
     </PageShell>
   );

@@ -4,30 +4,30 @@ import PageShell, { Panel } from '@/components/PageShell';
 
 export const metadata = pageMetadata(
   '/compare',
-  'MemoFlow compared — dictation and meeting apps for Mac',
-  'Honest comparisons between MemoFlow and the alternatives: Wispr Flow, superwhisper, MacWhisper, and the free open-source options.',
+  "Compare Mac Dictation Apps | MemoFlow",
+  "Compare Mac dictation apps for offline use, Hindi and English, and one-time or subscription pricing. See where each option fits.",
 );
 
 const pages = [
   {
     href: '/compare/wispr-flow-alternative',
-    title: 'A free Wispr Flow alternative',
-    blurb: 'Wispr Flow is $15/month — $900 over five years. What the free and pay-once alternatives are.',
+    title: 'Wispr Flow alternative for Mac',
+    blurb: 'Compare offline Hinglish dictation, device support and regional pricing.',
   },
   {
     href: '/compare/superwhisper-alternative',
-    title: 'A superwhisper alternative that starts free',
-    blurb: 'superwhisper is $249 once, and it is very good. Whether you need to spend that.',
+    title: 'Superwhisper alternative for Mac',
+    blurb: 'Compare free and paid options, local setup and meeting features.',
   },
   {
     href: '/compare/free-dictation-app-mac',
     title: 'The best free dictation apps for Mac',
-    blurb: 'MemoFlow, Handy, OpenWhispr and FluidVoice compared — including when to pick one of the others.',
+    blurb: 'Compare Handy, OpenWhispr and FluidVoice. MemoFlow is listed separately as a trial, not a free plan.',
   },
   {
     href: '/compare/dictation-without-subscription',
     title: 'Mac dictation without a subscription',
-    blurb: 'Every pay-once option, why some apps must charge monthly, and when a subscription still wins.',
+    blurb: 'Decide between built-in dictation, a free offline app, or a one-time licence.',
   },
 ];
 
@@ -35,8 +35,8 @@ export default function CompareIndex() {
   return (
     <PageShell
       eyebrow="Comparisons"
-      title="How MemoFlow compares"
-      updated="27 August 2026"
+      title="Compare Mac dictation apps"
+      updated="16 December 2026"
     >
       <Panel>
         These pages name the cases where a competitor is the better buy, because a

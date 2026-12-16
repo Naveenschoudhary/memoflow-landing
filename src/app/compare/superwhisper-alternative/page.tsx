@@ -1,131 +1,45 @@
-import { pageMetadata } from '@/lib/pageMetadata';
 import Link from 'next/link';
-import PageShell, { Section, Panel } from '@/components/PageShell';
-import CompareTable, { Answer, WhereTheyWin } from '@/components/CompareTable';
+import PageShell, { Panel, Section } from '@/components/PageShell';
 import CTAButton from '@/components/CTAButton';
-import { COMPETITORS } from '@/lib/pricing';
-import { faqJsonLd, JsonLd, type Faq } from '@/lib/jsonld';
+import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata(
-  '/compare/superwhisper-alternative',
-  'A cheaper superwhisper alternative for Mac — MemoFlow',
-  'superwhisper is $249 one-time. MemoFlow gives unlimited on-device dictation free, with meetings unlocked by a single small payment. Honest comparison, including what superwhisper still does better.',
-);
+const copy = {
+  "title": "Superwhisper Alternative for Mac: MemoFlow",
+  "description": "Compare MemoFlow and Superwhisper for offline Mac voice typing, Hinglish and meeting notes. See which is free, which is a trial, and when each fits.",
+  "lead": "Start with the job you need to do. Superwhisper offers a free plan and paid upgrades. MemoFlow offers a seven-day Mac trial for dictation and meetings, then a one-time licence.",
+  "sections": [
+    [
+      "Can you use Superwhisper for free?",
+      "Yes. Superwhisper lists a free plan and a limited trial of Pro features. MemoFlow is not a permanent free plan. A lifetime Personal licence costs $20 once after the seven-day trial. No subscription."
+    ],
+    [
+      "Which fits offline dictation on Mac?",
+      "Both offer local speech processing options. Complete the setup first, choose a local option and try the same phrase with Wi-Fi off. If you use cloud cleanup, check what text it sends."
+    ],
+    [
+      "Which fits mixed Hindi and English?",
+      "Try a message you already send at work. Check whether the result keeps both languages and writes Hindi in the script you want. Try a date or name correction as well, and review it before sending."
+    ]
+  ],
+  "vendor": "https://superwhisper.com/",
+  "label": "Superwhisper’s current plans and features"
+} as const;
+const link = 'underline underline-offset-4 hover:text-[var(--text)]';
 
-const faqs: Faq[] = [
-  {
-    q: 'Is there a free superwhisper alternative?',
-    a: 'Handy, OpenWhispr and FluidVoice are free and open source. MemoFlow is free for 7 days, then $20 once — on-device, on macOS. superwhisper itself is a $249 one-time purchase, with no permanently free tier.',
-  },
-  {
-    q: 'How much does superwhisper cost?',
-    a: 'superwhisper is $249 as a one-time lifetime purchase. Unlike a subscription that figure does not grow, so it is $249 whether you use it for one year or ten. It is the most expensive option listed here up front and among the cheapest over a long enough horizon.',
-  },
-  {
-    q: 'Is superwhisper or MemoFlow better for dictation?',
-    a: 'superwhisper has the more mature dictation workflow, with a deeper modes and hotkey system and a longer track record. MemoFlow matches the core loop — hotkey, speak, clean text typed into any app — adds Hindi and Hinglish on-device, and is free.',
-  },
-  {
-    q: 'Does superwhisper record meetings?',
-    a: 'No. superwhisper is a dictation tool. MemoFlow also records meetings, capturing your microphone and system audio as separate tracks, then produces summaries, action items and searchable answers across your meeting history.',
-  },
-];
+export const metadata = pageMetadata('/compare/superwhisper-alternative', copy.title, copy.description);
 
-export default function SuperwhisperAlternative() {
+export default function Comparison() {
   return (
-    <PageShell
-      eyebrow="Comparison"
-      title="A superwhisper alternative that starts free"
-      updated="27 August 2026"
-    >
-      <JsonLd data={faqJsonLd(faqs)} />
-
-      <Panel>
-        superwhisper is the most mature Mac dictation app available and $249 is a
-        fair price for it. This page is for people who want to know whether they
-        need to spend that, and what they give up if they do not.
-      </Panel>
-
-      <Section title="Is there a free superwhisper alternative?">
-        <Answer>
-          Handy, OpenWhispr and FluidVoice are free and open source. MemoFlow is
-          free for 7 days, then $20 once — on-device, on macOS, no account.
-          superwhisper has no permanently free tier; it is $249 once.
-        </Answer>
-        <p>
-          All of these run the same class of speech model on your own hardware, so
-          the accuracy gap between them is far smaller than the price gap. What
-          $249 buys at superwhisper is depth and polish in the dictation workflow,
-          not fundamentally better transcription.
-        </p>
+    <PageShell eyebrow="Comparison" title={copy.title.replace(' | MemoFlow', '')} updated="16 December 2026">
+      <Panel>{copy.lead}</Panel>
+      {copy.sections.map(([heading, answer]) => (
+        <Section key={heading} title={heading}><p>{answer}</p></Section>
+      ))}
+      <Section title="Try it with a real message">
+        <p><Link href="/hinglish-dictation-mac" className={link}>Watch the Hinglish dictation demo</Link>, or <Link href="/compare/free-dictation-app-mac" className={link}>compare free Mac dictation apps</Link>.</p>
+        <p><a href={copy.vendor} className={link}>{copy.label}</a> · <Link href="/pricing" className={link}>MemoFlow’s trial and pricing</Link></p>
+        <CTAButton>Email me the download link</CTAButton>
       </Section>
-
-      <Section title="What does each option cost?">
-        <Answer>
-          superwhisper is $249 once. MacWhisper is around €59 once. Wispr Flow is
-          $15 a month, which passes superwhisper&apos;s total in under 17 months.
-          MemoFlow, Handy, OpenWhispr and FluidVoice all start at zero.
-        </Answer>
-        <CompareTable competitors={COMPETITORS} />
-        <p>
-          Worth noting in superwhisper&apos;s favour: its column does not move.
-          Against a $15/month subscription, a one-time $249 is the cheaper choice
-          from year two onward — the pricing model is right, it is the entry
-          number that is high.
-        </p>
-      </Section>
-
-      <Section title="What does MemoFlow add that superwhisper does not have?">
-        <Answer>
-          Meetings. MemoFlow records both sides of a call as separate tracks,
-          transcribes live, writes summaries and action items, and answers
-          questions across everything you have recorded. superwhisper is dictation
-          only, by design.
-        </Answer>
-        <p>
-          It also transcribes Hindi in Devanagari and handles Hinglish
-          code-switching on-device, which nothing else in this comparison does.
-          The 7-day trial includes dictation and meeting features. The one-time
-          licence covers both, as detailed on the{' '}
-          <Link href="/pricing" className="text-[var(--text)] underline decoration-[var(--line)] underline-offset-4">
-            pricing page
-          </Link>
-          .
-        </p>
-      </Section>
-
-      <WhereTheyWin title="Where superwhisper is still the better buy">
-        <p>
-          <strong className="text-[var(--text)]">It is more mature.</strong>{' '}
-          superwhisper has been refined over far longer than MemoFlow has existed,
-          and it shows in the depth of its modes, its provider options and the
-          edges of its workflow. If dictation is the entire job and you want the
-          most finished tool, buy it.
-        </p>
-        <p>
-          <strong className="text-[var(--text)]">It has a longer track record.</strong>{' '}
-          MemoFlow is new. That is a real consideration when you are choosing
-          software you intend to rely on daily for years, and no comparison table
-          resolves it in our favour.
-        </p>
-        <p>
-          <strong className="text-[var(--text)]">If you want open source, neither of us qualifies.</strong>{' '}
-          Handy and OpenWhispr do. If auditability matters more than features,
-          start there rather than with either paid app.
-        </p>
-      </WhereTheyWin>
-
-      <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-8 text-center">
-        <p className="text-lg font-medium text-[var(--text)]">
-          Try MemoFlow free for 7 days before spending $249.
-        </p>
-        <div className="mt-5">
-          <CTAButton>Download MemoFlow for macOS</CTAButton>
-        </div>
-        <p className="mt-4 text-xs text-[var(--muted)]/70">
-          macOS 26 · Apple Silicon · nothing is ever uploaded
-        </p>
-      </div>
     </PageShell>
   );
 }

@@ -1,0 +1,23 @@
+{
+  "/": ["home", ["Voice typing.", "Meeting notes."], "For Mac · on-device by default", "dictation"],
+  "/pricing": ["pricing", ["Try free.", "Then pay once."], "7 days free · $20 lifetime Personal", "icon"],
+  "/dictation-mac": ["dictation", ["Offline voice", "typing for Mac"], "Speak into the app you already use", "dictation"],
+  "/hinglish-dictation-mac": ["hinglish", ["Hinglish", "dictation for Mac"], "Speak Hindi and English in one sentence", "dictation"],
+  "/meeting-transcription-mac": ["meetings", ["Live meeting", "transcription"], "On your Mac. No bot joins.", "meeting"],
+  "/compare": ["compare", ["Compare Mac", "dictation apps"], "Free, pay-once and subscription options", "icon"],
+  "/compare/wispr-flow-alternative": ["wispr-flow", ["Wispr Flow", "alternative for Mac"], "Offline Hinglish dictation", "icon"],
+  "/compare/superwhisper-alternative": ["superwhisper", ["Superwhisper", "alternative for Mac"], "Compare local voice typing and plans", "icon"],
+  "/compare/free-dictation-app-mac": ["free-dictation", ["Free offline", "dictation for Mac"], "Handy, OpenWhispr and FluidVoice", "icon"],
+  "/compare/dictation-without-subscription": ["no-subscription", ["Mac dictation", "without a", "subscription"], "Built-in, free and pay-once options", "icon"],
+  "/blog": ["guides", ["Mac dictation", "and meeting guides"], "Practical setup and tests", "icon"],
+  "/release-notes": ["release-notes", ["What’s new", "in MemoFlow"], "Release notes for Mac", "icon"],
+  "/support": ["support", ["MemoFlow", "support"], "Help with dictation, audio and licences", "icon"],
+  "/is-memoflow-legit": ["verification", ["Verify your", "MemoFlow download"], "Check the Mac app before installing", "icon"],
+  "/refunds": ["refunds", ["MemoFlow", "refund policy"], "How to request a refund", "icon"],
+  "/privacy": ["privacy", ["MemoFlow", "privacy"], "What stays on your Mac", "icon"],
+  "/terms": ["terms", ["MemoFlow", "terms of use"], "Trial, licence and your content", "icon"],
+  "/blog/transcribe-hinglish-meeting-mac": ["hinglish-meeting-guide", ["Transcribe a", "Hinglish meeting"], "A test-call guide for Mac", "meeting"],
+  "/blog/transcribe-google-meet-mac-without-bot": ["google-meet-guide", ["Transcribe", "Google Meet"], "On Mac, without a bot", "meeting"],
+  "/blog/best-hinglish-transcription-apps-indian-teams-2026": ["hinglish-apps", ["Compare Hinglish", "transcription apps"], "Meetings, interviews and subtitles", "icon"],
+  "/blog/best-meeting-notes-app-mac-india": ["meeting-apps-india", ["Mac meeting", "notes apps in India"], "Compare seven options", "meeting"]
+}

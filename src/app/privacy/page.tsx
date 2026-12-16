@@ -3,15 +3,15 @@ import PageShell, { Section, Panel, Bullets } from '@/components/PageShell';
 
 export const metadata = pageMetadata(
   '/privacy',
-  'Privacy — MemoFlow',
-  'What MemoFlow records, where it is stored, and the one case where text leaves your Mac.',
+  "MemoFlow Privacy: Audio, Transcripts and Optional Cloud AI",
+  "See what MemoFlow records, what stays on your Mac, and when transcript text can be sent to an online provider you enable.",
 );
 
 export default function Privacy() {
   return (
     <PageShell
       eyebrow="Privacy"
-      title="Your recordings stay on your Mac."
+      title="Your recordings stay on your Mac"
       updated="27 August 2026"
     >
       <Panel>
@@ -54,7 +54,7 @@ export default function Privacy() {
       <Section title="Transcription happens on your Mac">
         <p>
           Speech becomes text using models that run locally — Apple&apos;s on-device speech
-          recognition, or a Whisper model downloaded to your Mac. Both work with no
+          recognition, or a language download stored on your Mac. Both work with no
           network connection. Audio is never sent anywhere for transcription.
         </p>
       </Section>
